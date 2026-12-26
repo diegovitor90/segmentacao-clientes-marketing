@@ -1,189 +1,113 @@
-# Segmentação de Clientes para Campanha de Marketing
+# Customer Segmentation for a Marketing Campaign
 
-Projeto acadêmico de análise de dados e aprendizado não supervisionado voltado à exploração e segmentação de clientes de uma campanha de marketing.
+English | [Português](README.pt-BR.md)
 
-O objetivo é analisar características demográficas, familiares, financeiras e comportamentais dos clientes para identificar perfis e padrões que possam apoiar estratégias de comunicação, oferta e relacionamento mais direcionadas.
+Academic data analysis and unsupervised learning project that explores and groups the customers of a marketing campaign.
 
-## Problema
+## Problem
 
-Campanhas de marketing possuem públicos com perfis, comportamentos de compra e níveis de engajamento diferentes. Tratar todos os clientes da mesma forma pode reduzir a efetividade das ações e dificultar a definição de ofertas relevantes.
+Marketing campaigns reach people with different profiles, buying habits and levels of engagement. Treating every customer the same way can make campaigns less effective and relevant offers harder to define. This project explores customer data to help identify groups with similar characteristics.
 
-Este projeto explora dados de clientes para apoiar a identificação de segmentos com características semelhantes.
+## Dataset
 
-## Objetivo
+Adapted from a marketing campaign dataset for unsupervised learning: **2,212 customers** and **23 variables**.
 
-- Explorar dados de clientes de uma campanha de marketing
-- Preparar variáveis para análise e aprendizado não supervisionado
-- Identificar padrões de consumo, renda, composição familiar e comportamento de compra
-- Apoiar a criação de grupos de clientes com características semelhantes
-- Gerar insights que possam contribuir para estratégias de marketing mais personalizadas
-
-## Base de dados
-
-O conjunto de dados utilizado foi adaptado de uma base de campanha de marketing para fins de aprendizado não supervisionado.
-
-A base contém aproximadamente:
-
-- **2.212 registros de clientes**
-- **23 variáveis**
-
-Entre as variáveis analisadas estão:
-
-| Grupo | Exemplos de variáveis |
+| Group | Example variables |
 |---|---|
-| Perfil demográfico | Educação, idade, estado civil ou condição de moradia |
-| Perfil financeiro | Renda, gastos totais e gastos por categoria |
-| Família | Crianças e adolescentes em casa, tamanho da família, indicador de parentalidade |
-| Comportamento de compra | Compras pela web, catálogo, loja e compras com desconto |
-| Engajamento digital | Visitas mensais ao site |
-| Relacionamento | Tempo como cliente e recência de compra |
+| Demographics | Education, age, living situation |
+| Finance | Income, total spending and spending by category |
+| Family | Children and teenagers at home, family size, parent indicator |
+| Buying behaviour | Web, catalogue, store and discount purchases |
+| Digital engagement | Monthly website visits |
+| Relationship | Time as a customer and recency of purchase |
 
-Algumas colunas presentes na base:
+Columns: `Education`, `Income`, `Kidhome`, `Teenhome`, `Recency`, `MntWines`, `MntFruits`, `MntMeatProducts`, `MntFishProducts`, `MntSweetProducts`, `MntGoldProds`, `NumDealsPurchases`, `NumWebPurchases`, `NumCatalogPurchases`, `NumStorePurchases`, `NumWebVisitsMonth`, `Customer_For`, `Age`, `Spent`, `Living_With`, `Children`, `Family_Size`, `Is_Parent`.
 
-```text
-Education
-Income
-Kidhome
-Teenhome
-Recency
-MntWines
-MntFruits
-MntMeatProducts
-MntFishProducts
-MntSweetProducts
-MntGoldProds
-NumDealsPurchases
-NumWebPurchases
-NumCatalogPurchases
-NumStorePurchases
-NumWebVisitsMonth
-Customer_For
-Age
-Spent
-Living_With
-Children
-Family_Size
-Is_Parent
-```
+The notebook renames these columns to Portuguese.
 
-## Tecnologias utilizadas
+## Method
 
-- Python
-- Jupyter Notebook / Google Colab
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Análise Exploratória de Dados (EDA)
-- Aprendizado de Máquina Não Supervisionado
-- Git e GitHub
+1. Exploratory analysis with Pandas, Matplotlib and Seaborn.
+2. Missing income values, if any, filled with the mean.
+3. Thirteen numeric variables (income, spending, purchases and visits) scaled with `StandardScaler`.
+4. K-Means, with the elbow method and silhouette score used to compare 2 to 10 clusters.
 
-> Adicione a biblioteca de agrupamento utilizada, como `scikit-learn`, somente se ela estiver realmente presente no notebook.
+## Results
 
-## Estrutura do repositório
+The notebook output groups customers into three clusters:
+
+| Cluster | Customers | Mean income | Mean total spending | Mean website visits per month |
+|---|---:|---:|---:|---:|
+| 0 | 568 | 76,296 | 1,404 | 2.9 |
+| 1 | 1,049 | 35,112 | 100 | 6.4 |
+| 2 | 595 | 58,428 | 741 | 5.7 |
+
+Customers with higher income spend much more and visit the website less. Those with the lowest income visit it most and spend least.
+
+The silhouette score was 0.41 for two clusters and 0.33 for three, so three clusters give more detail but less clear separation.
+
+## Technologies
+
+- Python, Jupyter Notebook / Google Colab
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- scikit-learn
+
+## Repository structure
 
 ```text
 .
 ├── README.md
-├── segmentacao-clientes-campanha-marketing.ipynb
+├── README.pt-BR.md
+├── segmentacao-clientes-campanha-marketing.ipynb.ipynb
 ├── marketing_campaign2.csv
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Como executar localmente
+## Running locally
 
-### Pré-requisitos
-
-- Python 3.10 ou superior
-- Jupyter Notebook ou JupyterLab
-- Git
-
-### 1. Clone o repositório
+You need Python 3.10 or newer and Git.
 
 ```bash
-git clone [https://github.com/diegovitor90/segmentacao-clientes-marketing.git](https://github.com/diegovitor90/segmentacao-clientes-marketing.git)
+git clone https://github.com/diegovitor90/segmentacao-clientes-marketing.git
 cd segmentacao-clientes-marketing
-```
-
-### 2. Crie e ative um ambiente virtual
-
-```bash
 python -m venv venv
 ```
 
-#### Windows
-
-```powershell
-venv\Scripts\activate
-```
-
-#### Linux ou macOS
-
-```bash
-source venv/bin/activate
-```
-
-### 3. Instale as dependências
+Activate the environment with `venv\Scripts\activate` on Windows or `source venv/bin/activate` on Linux and macOS. Then:
 
 ```bash
 pip install -r requirements.txt
-```
-
-### 4. Inicie o Jupyter
-
-```bash
 jupyter notebook
 ```
 
-Depois, abra:
+Open `segmentacao-clientes-campanha-marketing.ipynb.ipynb`.
 
-```text
-segmentacao-clientes-campanha-marketing.ipynb
-```
+## Current limitations
 
-## Competências desenvolvidas
+Before using similar results in real campaigns, it would be necessary to:
 
-Neste projeto, pratiquei:
+- Confirm the origin, quality and age of the data
+- Document how missing values, duplicates and outliers are handled
+- Ensure privacy and data protection compliance
+- Check that the groups are stable and useful
+- Define business metrics to evaluate the segments
+- Test campaigns with control groups
+- Monitor results, bias and changes in behaviour over time
 
-- Importação e manipulação de dados com Pandas
-- Análise exploratória de dados
-- Visualização de dados com Matplotlib e Seaborn
-- Interpretação de variáveis demográficas e comportamentais
-- Preparação de dados para aprendizado não supervisionado
-- Análise de padrões de consumo e canais de compra
-- Segmentação de clientes para apoio à tomada de decisão
-- Documentação e versionamento com Git e GitHub
+## Next improvements
 
-## Limitações atuais
+- Add a detailed data dictionary
+- Add charts to this README
+- Compare K-Means with other clustering methods
+- Write a descriptive profile for each segment
+- Build a dashboard to explore the segments
 
-Este é um projeto acadêmico voltado à exploração de dados e ao aprendizado de técnicas de segmentação.
-
-Antes de utilizar resultados semelhantes em campanhas reais, seria necessário:
-
-- Confirmar a origem, qualidade e atualidade dos dados
-- Tratar valores ausentes, duplicados e outliers de forma documentada
-- Garantir conformidade com privacidade e proteção de dados
-- Validar a estabilidade e utilidade dos grupos identificados
-- Definir métricas de negócio para avaliar os segmentos
-- Testar campanhas com grupos de controle
-- Monitorar resultados, vieses e mudanças de comportamento ao longo do tempo
-
-## Próximas melhorias
-
-- Documentar todas as etapas de limpeza e transformação dos dados
-- Incluir dicionário de dados detalhado
-- Adicionar visualizações e conclusões de negócio ao README
-- Documentar o algoritmo de agrupamento utilizado
-- Avaliar a quantidade ideal de clusters
-- Comparar resultados com diferentes abordagens de agrupamento
-- Criar perfis descritivos para cada segmento identificado
-- Desenvolver um dashboard para exploração dos segmentos
-
-## Autor
+## Author
 
 **Diego Vitor Lopes Gonçalves Souza**
 
-- Estudante de Engenharia de Software — UNDB
-- Especialização em Inteligência Artificial — UNDB
+- Software Engineering student, UNDB
+- Specialisation in Artificial Intelligence, UNDB
 - GitHub: [diegovitor90](https://github.com/diegovitor90)
